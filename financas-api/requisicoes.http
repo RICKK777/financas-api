@@ -1,0 +1,41 @@
+### Use com a extensão "REST Client" do VS Code: clique em "Send Request" acima de cada bloco.
+
+### Listar todas
+GET http://localhost:3333/transacoes
+
+### Resumo
+GET http://localhost:3333/resumo
+
+### Criar transação
+POST http://localhost:3333/transacoes
+Content-Type: application/json
+
+{
+  "descricao": "Cinema",
+  "valor": 45,
+  "tipo": "despesa",
+  "categoria": "Lazer",
+  "data": "2026-12-20"
+}
+
+### Criar transação inválida (deve dar 400)
+POST http://localhost:3333/transacoes
+Content-Type: application/json
+
+{
+  "descricao": "",
+  "valor": -10,
+  "tipo": "gasto"
+}
+
+### Exercício 1: buscar por id (deve dar 200)
+GET http://localhost:3333/transacoes/2
+
+### Exercício 1: id que não existe (deve dar 404)
+GET http://localhost:3333/transacoes/999
+
+### Exercício 2: apagar (deve dar 204)
+DELETE http://localhost:3333/transacoes/3
+
+### Exercício 3: filtro
+GET http://localhost:3333/transacoes?tipo=despesa
